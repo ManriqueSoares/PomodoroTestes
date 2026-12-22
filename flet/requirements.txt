@@ -1,0 +1,2 @@
+# App escrito e testado para esta versão da API do Flet.
+flet==0.24.1
