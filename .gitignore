@@ -1,0 +1,11 @@
+# Python / Flet
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / Vite
+node_modules/
+dist/
+dev-dist/
+*.log
