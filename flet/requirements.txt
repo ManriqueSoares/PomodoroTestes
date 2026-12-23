@@ -1,2 +1,3 @@
-# App escrito e testado para esta versão da API do Flet.
+# Dependências de RUNTIME (empacotadas no build mobile por serious_python).
+# Mantenha só o essencial — pytest e afins ficam em requirements-dev.txt.
 flet==0.24.1

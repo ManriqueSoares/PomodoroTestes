@@ -3,7 +3,7 @@
 Ver DESIGN.md para a especificação completa.
 """
 from __future__ import annotations
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 DEFAULT_SETTINGS = {
     "focusMin": 25,
@@ -23,6 +23,31 @@ PHASE_META = {
 
 # Rampa azul sequencial do heatmap (nível 0..4).
 HEAT = ["#19212E", "#173A5A", "#1E5E96", "#2E84CE", "#57A6F0"]
+
+MONTHS_PT = ("Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+             "Jul", "Ago", "Set", "Out", "Nov", "Dez")
+
+
+def heatmap_weeks(year: int):
+    """Grade do heatmap anual (colunas = semanas domingo→sábado).
+
+    Retorna `(start, n_semanas, labels)`:
+    - `start`: o domingo em/antes de 1º de janeiro (início da 1ª coluna);
+    - `n_semanas`: colunas até cobrir 31/dez;
+    - `labels`: `{indice_coluna: 'Mês'}` — rótulo na 1ª semana de cada mês.
+    """
+    start = date(year, 1, 1)
+    start -= timedelta(days=(start.weekday() + 1) % 7)  # recua até domingo
+    end = date(year, 12, 31)
+    n = 0
+    labels: dict[int, str] = {}
+    cur = start
+    while cur <= end:
+        if cur.year == year and cur.day <= 7:  # 1ª semana que contém o início do mês
+            labels[n] = MONTHS_PT[cur.month - 1]
+        n += 1
+        cur += timedelta(days=7)
+    return start, n, labels
 
 
 def phase_duration_sec(phase: str, s: dict) -> int:

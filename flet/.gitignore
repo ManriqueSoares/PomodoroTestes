@@ -1,0 +1,10 @@
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dados de uso locais (muda a cada execução) — remova esta linha se quiser versionar
+data/
+data/*.tmp

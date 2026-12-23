@@ -1,0 +1,3 @@
+# Ferramentas de desenvolvimento/teste (NÃO vão para o build mobile).
+-r requirements.txt
+pytest

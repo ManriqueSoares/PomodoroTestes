@@ -6,7 +6,7 @@ App de Pomodoro desenhado no mockup `Excalidraw/Pomodoro APP.md`, implementado e
 
 | Versão | Stack | Pasta | Como rodar |
 | --- | --- | --- | --- |
-| 1 | **Flet** (Python) | [`flet/`](flet/) | `pip install -r requirements.txt` → `flet run main.py` |
+| 1 | **Flet** (Python) | [`flet/`](flet/) | `pip install -r requirements-dev.txt` → `flet run main.py` · mobile: `flet build apk` |
 | 2 | **React + Vite** (PWA) | [`web/`](web/) | `npm install` → `npm run dev` |
 
 ## Funcionalidades (das 3 telas do mockup)
@@ -23,7 +23,7 @@ App de Pomodoro desenhado no mockup `Excalidraw/Pomodoro APP.md`, implementado e
 
 - Tema **escuro** único (modo *Operate*): combina com foco noturno e com a referência
   do heatmap. Paleta e tokens em `DESIGN.md`.
-- Domínio idêntico nos dois apps: `flet/domain.py` ↔ `web/src/domain.js`.
+- Domínio idêntico nos dois apps: `flet/app/core/domain.py` ↔ `web/src/domain.js`.
 - Skills aplicadas (enxuto): **impeccable** (direção de UI), **dataviz** (rampa azul
   do heatmap + specs de gráfico), **prototype**/**domain-modeling** (modelo de estados
   e glossário no `DESIGN.md`). Modo **ponytail**: menor código que resolve, sem
