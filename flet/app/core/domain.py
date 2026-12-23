@@ -21,8 +21,8 @@ PHASE_META = {
     LONG: ("Intervalo longo", "#8B7CF6"),
 }
 
-# Rampa azul sequencial do heatmap (nível 0..4).
-HEAT = ["#19212E", "#173A5A", "#1E5E96", "#2E84CE", "#57A6F0"]
+# Rampa do heatmap: níveis 0..3 em azul (abaixo da meta), nível 4 verde (meta atingida).
+HEAT = ["#19212E", "#173A5A", "#1E5E96", "#2E84CE", "#2EA043"]
 
 MONTHS_PT = ("Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
              "Jul", "Ago", "Set", "Out", "Nov", "Dez")
